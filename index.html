@@ -121,8 +121,7 @@ h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(2.
 <header class="hero">
   <h1>Happy Birthday, Fierce Girl</h1>
   <p class="sub">for Strawberry 🍓</p>
-  <div class="pill"><span id="cd">December 17th</span><small>1:20 AM alarm: armed</small></div>
-</header>
+  </header>
 
 <section class="cakeSec">
   <h2>Make a wish, Manahil</h2>
@@ -143,6 +142,7 @@ h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(2.
 </section>
 
 
+al
 <section class="glass dream">
   <p class="note">A dream, reported faithfully</p>
   <h2>The flower shop in Edinburgh</h2>
@@ -330,6 +330,9 @@ function frame(now){
 }
 addEventListener('resize',resize);resize();requestAnimationFrame(frame);
 
+/* countdown */
+(function(){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());let t=new Date(n.getFullYear(),11,17);if(t<t0)t=new Date(n.getFullYear()+1,11,17);
+const d=Math.round((t-t0)/864e5);$('#cd').textContent=d===0?'Today is December 17th. Happy official birthday.':d===1?'Tomorrow is December 17th':d+' days until December 17th'})();
 
 /* cake */
 const cake=$('#cake');
