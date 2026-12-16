@@ -1,582 +1,375 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080612">
-  <meta name="description" content="A midnight birthday garden, made for Manahil — Fierce Girl, Strawberry, and the keeper of the best spycams in town.">
-  <title>For Manahil — A Midnight Birthday Garden</title>
-  <link rel="icon" href="data:,">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: dark;
-      --night: #080612;
-      --plum: #160d29;
-      --twilight: #24143e;
-      --glass: rgba(255,255,255,.05);
-      --rose: #ff6fa5;
-      --gold: #f5d08a;
-      --white: #fff8fb;
-      --muted: #c9bfd2;
-      --line: rgba(245,208,138,.2);
-      --serif: "Cormorant Garamond", Georgia, serif;
-      --sans: "Plus Jakarta Sans", sans-serif;
-      --script: "Caveat", cursive;
-    }
-    * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-    html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
-    body {
-      margin: 0;
-      min-width: 320px;
-      overflow-x: hidden;
-      color: var(--white);
-      background: radial-gradient(ellipse at 48% -15%, #342052 0, transparent 38rem),
-        radial-gradient(ellipse at 90% 45%, rgba(52,30,78,.28), transparent 34rem),
-        linear-gradient(160deg, var(--night), var(--plum) 65%, #0b0714);
-      font: 400 15px/1.75 var(--sans);
-      -webkit-font-smoothing: antialiased;
-    }
-    button { font: inherit; }
-    a { color: inherit; }
-    #garden {
-      position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%;
-      pointer-events: none;
-    }
-    .ambient { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-    .orb {
-      position: absolute; width: 34rem; height: 34rem; border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,111,165,.095), transparent 68%);
-      filter: blur(20px); animation: drift 20s ease-in-out infinite alternate;
-    }
-    .orb.one { top: 6%; left: -20rem; }
-    .orb.two { top: 48%; right: -24rem; width: 42rem; height: 42rem; animation-delay: -8s; }
-    @keyframes drift { to { transform: translate(7vw, 8vh) scale(1.12); } }
-    main { position: relative; z-index: 1; width: min(100% - 36px, 920px); margin: auto; padding: 2rem 0 7rem; }
-    .topline {
-      display: flex; justify-content: center; align-items: center; gap: .65rem;
-      color: var(--gold); font-size: .68rem; letter-spacing: .24em; text-transform: uppercase;
-    }
-    .topline::before, .topline::after { content: ""; width: 34px; height: 1px; background: var(--line); }
-    .hero {
-      min-height: min(860px, 94svh); display: grid; align-content: center; justify-items: center;
-      padding: 4.5rem 0 3rem; text-align: center; position: relative;
-    }
-    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .22em; font-size: .68rem; }
-    h1, h2, h3, p { margin-top: 0; }
-    h1 {
-      max-width: 840px; margin: 1rem 0 .2rem; font: 500 clamp(3.2rem, 11vw, 7.7rem)/.87 var(--serif);
-      letter-spacing: -.045em; text-shadow: 0 0 44px rgba(255,111,165,.18);
-    }
-    h1 em { color: var(--rose); font-weight: 400; }
-    .hero-sub { margin: 1.35rem 0 1.6rem; color: #e7dce9; font: 500 clamp(1.2rem, 3.8vw, 1.75rem) var(--serif); letter-spacing: .04em; }
-    .hero-sub .berry { color: var(--rose); }
-    .date-pill {
-      display: inline-flex; align-items: center; gap: .65rem; padding: .62rem 1rem;
-      border: 1px solid rgba(245,208,138,.32); border-radius: 999px;
-      background: rgba(255,255,255,.045); color: var(--gold); font-size: .75rem; letter-spacing: .06em;
-      box-shadow: 0 0 28px rgba(245,208,138,.08); backdrop-filter: blur(12px);
-    }
-    .date-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--rose); box-shadow: 0 0 12px var(--rose); }
-    .hero-note { margin: .8rem 0 0; color: #aa9db4; font-size: .7rem; }
-    .scroll-cue { position: absolute; bottom: 1.2rem; color: #887b94; font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; }
-    .scroll-cue::after { content: ""; display: block; width: 1px; height: 34px; margin: .55rem auto 0; background: linear-gradient(var(--gold), transparent); }
-    .section { margin: 0 auto; padding: clamp(2.2rem, 7vw, 5rem) 0; }
-    .section-head { margin: 0 auto 1.7rem; text-align: center; max-width: 650px; }
-    .kicker { color: var(--gold); font-size: .65rem; letter-spacing: .22em; text-transform: uppercase; }
-    h2 { margin: .35rem 0 .4rem; font: 500 clamp(2.5rem, 7vw, 4.3rem)/1 var(--serif); letter-spacing: -.02em; }
-    h2 em { color: var(--rose); font-weight: 400; }
-    .section-intro { color: #b6aabd; font-size: .84rem; }
-    .glass {
-      border: 1px solid rgba(255,248,251,.13); border-top-color: rgba(255,255,255,.2);
-      border-radius: 20px; background: var(--glass); backdrop-filter: blur(18px);
-      box-shadow: 0 24px 80px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.035);
-    }
-    .cake-stage { display: grid; justify-items: center; padding: 1rem 0 2rem; }
-    .cake-wrap { position: relative; width: 240px; height: 222px; display: grid; place-items: end center; cursor: pointer; touch-action: manipulation; }
-    .cake-wrap:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 20px; }
-    .cake {
-      position: relative; width: 210px; height: 126px; margin-bottom: 16px; border-radius: 14px 14px 23px 23px;
-      background: linear-gradient(110deg, #f8e6e3 0%, #fff8f1 30%, #e8c5c6 73%, #f3dad7 100%);
-      box-shadow: 0 18px 34px rgba(0,0,0,.38), inset 0 6px 14px rgba(255,255,255,.75), 0 0 36px rgba(255,111,165,.1);
-    }
-    .cake::before {
-      content: ""; position: absolute; left: 0; right: 0; top: -13px; height: 28px; border-radius: 50%;
-      background: linear-gradient(180deg, #fff8f5, #eacbd0); box-shadow: inset 0 3px 4px rgba(255,255,255,.8);
-    }
-    .cake::after {
-      content: ""; position: absolute; left: 9px; right: 9px; bottom: 25px; height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(180,82,112,.55), transparent);
-    }
-    .plate {
-      position: absolute; bottom: 0; width: 238px; height: 18px; border-radius: 50%;
-      background: linear-gradient(180deg, #fff3f1, #bba8be); box-shadow: 0 8px 26px rgba(0,0,0,.32), 0 0 18px rgba(245,208,138,.12);
-    }
-    .berry-dot { position: absolute; z-index: 1; width: 11px; height: 13px; border-radius: 50% 50% 55% 55%; background: linear-gradient(140deg,#ff9ab6,#bd315c); box-shadow: 0 2px 6px rgba(124,29,60,.4); }
-    .berry-dot::after { content: "✦"; position: absolute; color: #e8cf99; font-size: 7px; top: -7px; left: 2px; }
-    .berry-dot:nth-child(1) { left: 46px; top: 31px; } .berry-dot:nth-child(2) { left: 91px; top: 36px; }
-    .berry-dot:nth-child(3) { right: 48px; top: 28px; } .berry-dot:nth-child(4) { left: 68px; bottom: 31px; }
-    .berry-dot:nth-child(5) { right: 67px; bottom: 34px; }
-    .candle-row { position: absolute; z-index: 2; top: 24px; left: 0; right: 0; display: flex; justify-content: center; gap: 30px; }
-    .candle { position: relative; width: 9px; height: 43px; border-radius: 4px; background: repeating-linear-gradient(145deg,#fff5e9 0 7px,#d99bad 7px 10px); box-shadow: 0 0 6px rgba(0,0,0,.2); }
-    .flame {
-      position: absolute; left: 50%; top: -23px; width: 12px; height: 20px; margin-left: -6px;
-      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-      background: radial-gradient(ellipse at 50% 72%, #fff8c8 0 18%, #f9bf66 45%, #e7774d 76%, transparent 78%);
-      filter: drop-shadow(0 0 9px rgba(255,198,103,.9)); transform-origin: 50% 100%; animation: flame .4s ease-in-out infinite alternate;
-      transition: opacity .3s, transform .35s;
-    }
-    @keyframes flame { to { transform: rotate(4deg) scale(.92,1.08); } }
-    .cake-wrap.out .flame { opacity: 0; transform: translateY(8px) scale(.2); animation: none; }
-    .cake-hint { color: #b8a9bd; text-align: center; font-size: .72rem; }
-    .toast { max-width: 500px; min-height: 2rem; margin: .2rem auto 0; color: var(--gold); text-align: center; font: 600 1.45rem var(--script); opacity: 0; transform: translateY(6px); transition: .4s ease; }
-    .toast.revealed { opacity: 1; transform: none; }
-    .letter { position: relative; padding: clamp(1.35rem, 5vw, 3.2rem); }
-    .letter::before { content: "“"; position: absolute; left: 1.2rem; top: -.55rem; color: rgba(255,111,165,.2); font: 8rem/1 var(--serif); }
-    .letter p { position: relative; color: #e1d8e4; font: 500 clamp(1.08rem, 2.8vw, 1.37rem)/1.8 var(--serif); }
-    .letter p:last-child { margin-bottom: 0; }
-    .letter strong { color: var(--rose); font-weight: 600; }
-    .letter .signoff { color: var(--gold); font: 600 1.6rem var(--script); }
-    .script-note { color: var(--rose); text-align: center; font: 600 1.5rem var(--script); }
-    .diagnostics { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px; }
-    .flip { min-height: 176px; perspective: 900px; cursor: pointer; outline: none; }
-    .flip:focus-visible { border-radius: 16px; box-shadow: 0 0 0 2px var(--gold); }
-    .flip-inner { position: relative; height: 100%; min-height: 176px; transform-style: preserve-3d; transition: transform .68s cubic-bezier(.2,.7,.2,1); }
-    .flip.is-flipped .flip-inner { transform: rotateY(180deg); }
-    .face { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1.25rem; text-align: center; backface-visibility: hidden; }
-    .face.back { transform: rotateY(180deg); }
-    .face .mini { margin-bottom: .55rem; color: var(--gold); font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; }
-    .face h3 { margin: 0; color: var(--white); font: 500 clamp(1.35rem, 4vw, 1.8rem)/1.05 var(--serif); }
-    .face p { margin: 0; color: #ded3e2; font-size: .76rem; line-height: 1.7; }
-    .face.back h3 { margin: 0 0 .55rem; color: var(--rose); font-size: 1.15rem; }
-    .dream { display: grid; grid-template-columns: minmax(150px,.75fr) 1.25fr; overflow: hidden; }
-    .dream-art {
-      min-height: 290px; position: relative; display: grid; place-items: center; overflow: hidden;
-      background: radial-gradient(ellipse at 50% 82%, rgba(255,111,165,.18), transparent 38%),
-        linear-gradient(180deg,rgba(8,6,18,.1),rgba(8,6,18,.62)),
-        repeating-linear-gradient(95deg,transparent 0 35px,rgba(255,255,255,.025) 36px 38px),
-        linear-gradient(135deg,#17152c,#302341 48%,#15101e);
-    }
-    .dream-art::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,transparent 10%,rgba(255,255,255,.05) 11%,transparent 12%,transparent 88%,rgba(255,255,255,.05) 89%,transparent 90%); }
-    .shop-window { position: absolute; inset: 16% 14%; border: 1px solid rgba(245,208,138,.34); border-radius: 48% 48% 0 0; box-shadow: 0 0 32px rgba(245,208,138,.1), inset 0 0 40px rgba(255,111,165,.08); }
-    .shop-window::before { content: ""; position: absolute; width: 1px; top: 0; bottom: 0; left: 50%; background: rgba(245,208,138,.22); }
-    .shop-window::after { content: ""; position: absolute; height: 1px; left: 0; right: 0; top: 48%; background: rgba(245,208,138,.22); }
-    .floral-still { z-index: 1; font: 3.4rem var(--serif); color: #f6d5e0; text-shadow: 0 0 24px var(--rose); }
-    .dream-label { position: absolute; bottom: 1rem; z-index: 2; color: var(--gold); font-size: .59rem; letter-spacing: .19em; text-transform: uppercase; }
-    .dream-copy { padding: clamp(1.4rem, 5vw, 2.6rem); align-self: center; }
-    .dream-copy h3 { margin: .4rem 0 1rem; font: 500 clamp(2rem,5vw,3rem)/.98 var(--serif); }
-    .dream-copy p { margin-bottom: .8rem; color: #d3c7d8; font-size: .82rem; line-height: 1.85; }
-    .dream-copy .script-note { margin: .9rem 0 0; text-align: left; }
-    .garden-quote { margin: 2rem 0; padding: 1.8rem 1.3rem; border-block: 1px solid var(--line); text-align: center; }
-    .garden-quote p { max-width: 680px; margin: 0 auto; color: #efe3ed; font: italic 500 clamp(1.55rem, 4vw, 2.4rem)/1.25 var(--serif); }
-    .garden-quote small { display: block; margin-top: .8rem; color: var(--gold); font-size: .65rem; letter-spacing: .13em; text-transform: uppercase; }
-    .moon-card { display: grid; grid-template-columns: minmax(220px,.9fr) 1.1fr; overflow: hidden; align-items: center; }
-    .moon-frame { padding: clamp(1rem, 4vw, 2rem); }
-    .moon-image {
-      position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 14px;
-      border: 1px solid rgba(245,208,138,.36); background: #020205;
-      box-shadow: 0 0 45px rgba(185,174,255,.12), inset 0 0 24px rgba(255,255,255,.04);
-    }
-    .moon-image::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 35px rgba(0,0,0,.35); pointer-events: none; }
-    .moon-image img, .moon-image svg { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .moon-image img { object-position: center; }
-    .moon-copy { padding: 1.3rem clamp(1.3rem, 4vw, 2.4rem) 1.3rem 0; }
-    .moon-copy h3 { margin: .5rem 0 .8rem; font: 500 clamp(2rem, 5vw, 3.2rem)/1 var(--serif); }
-    .moon-copy p { color: #d4c8db; font-size: .85rem; }
-    .moon-caption { margin-top: 1rem; color: var(--gold)!important; font: 600 1.5rem var(--script); }
-    .wishes { max-width: 680px; margin: auto; }
-    .wish { position: relative; display: grid; grid-template-columns: 35px 1fr; gap: 1rem; padding: 1.05rem 0 1.15rem; border-bottom: 1px solid rgba(255,255,255,.09); }
-    .wish:last-child { border-bottom: 0; }
-    .wish-icon { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid rgba(245,208,138,.26); border-radius: 50%; color: var(--rose); font: 1.15rem var(--serif); }
-    .wish p { margin: 0; align-self: center; color: #e0d7e3; font: 500 1.16rem/1.45 var(--serif); }
-    .fate { color: #cbbad1; text-align: center; font: italic 500 1.35rem var(--serif); }
-    .closing { padding: 4rem 0 1rem; text-align: center; }
-    .closing h2 { margin-bottom: .5rem; }
-    .closing p { color: #b9acc3; font-size: .78rem; }
-    .bloom-button {
-      position: relative; margin-top: 1.3rem; padding: 1rem 1.6rem; border: 1px solid rgba(255,221,231,.38); border-radius: 999px;
-      color: #fff8fb; background: linear-gradient(120deg,rgba(255,111,165,.24),rgba(245,208,138,.13));
-      box-shadow: 0 0 32px rgba(255,111,165,.17), inset 0 1px rgba(255,255,255,.13);
-      cursor: pointer; transition: transform .2s, box-shadow .2s; backdrop-filter: blur(12px);
-    }
-    .bloom-button:hover { transform: translateY(-2px); box-shadow: 0 0 48px rgba(255,111,165,.28); }
-    .bloom-button:focus-visible, .cake-wrap:focus-visible, .flip:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-    footer { padding-top: 4rem; color: #867891; text-align: center; font: 600 1.2rem var(--script); }
-    .petal { position: fixed; z-index: 2; pointer-events: none; color: #ffb6cf; text-shadow: 0 0 12px rgba(255,111,165,.8); animation: float-petal 13s linear infinite; opacity: .7; }
-    @keyframes float-petal { 0% { transform: translate3d(0,105vh,0) rotate(0); } 100% { transform: translate3d(60px,-10vh,0) rotate(360deg); } }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    @media (min-width: 760px) {
-      main { width: min(100% - 64px, 920px); }
-      .hero { min-height: 90svh; }
-      .section { padding-block: 4.5rem; }
-      .diagnostics { gap: 18px; }
-      .flip, .flip-inner { min-height: 195px; }
-    }
-    @media (max-width: 600px) {
-      main { width: min(100% - 30px, 920px); padding-top: 1.5rem; }
-      .hero { min-height: 88svh; padding-top: 3rem; }
-      .diagnostics { grid-template-columns: 1fr; }
-      .flip, .flip-inner { min-height: 145px; }
-      .dream, .moon-card { grid-template-columns: 1fr; }
-      .dream-art { min-height: 210px; }
-      .moon-frame { padding: 1.2rem 1.2rem 0; }
-      .moon-image { aspect-ratio: 1.1 / 1; }
-      .moon-copy { padding: 1.3rem 1.4rem 1.6rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto!important; animation-duration: .01ms!important; animation-iteration-count: 1!important; transition-duration: .01ms!important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, Fierce Girl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--void:#080612;--velvet:#160d29;--plum:#24143e;--blush:#ff6fa5;--gold:#f5d08a;--lily:#fff8fb;
+--serif:'Cormorant Garamond','Playfair Display',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--hand:'Caveat','Segoe Script',cursive}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:rgba(255,248,251,.88);line-height:1.7;overflow-x:hidden;
+background:linear-gradient(180deg,var(--void) 0%,var(--velvet) 55%,var(--plum) 100%) fixed;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;pointer-events:none}
+#bg{z-index:0}#fx{z-index:5}
+main{position:relative;z-index:2;width:100%;max-width:720px;margin:0 auto;padding:0 clamp(16px,5vw,28px) 90px}
+section{margin-top:clamp(40px,9vw,72px)}
+.glass{background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(245,208,138,.24);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.9rem,6.5vw,2.6rem);line-height:1.15;color:var(--lily);margin-bottom:.5em}
+.note{font-family:var(--hand);font-size:1.35rem;color:var(--gold);line-height:1.3}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 0 30px}
+.hero>*{animation:veil 1.8s cubic-bezier(.2,.7,.2,1) both}
+.hero>:nth-child(2){animation-delay:.35s}.hero>:nth-child(3){animation-delay:.7s}
+@keyframes veil{from{opacity:0;filter:blur(14px);letter-spacing:.08em}to{opacity:1;filter:none}}
+h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(2.7rem,12.5vw,5.8rem);line-height:1.02;color:var(--lily);text-shadow:0 0 40px rgba(255,111,165,.45),0 2px 18px rgba(8,6,18,.8)}
+.sub{margin-top:.35em;font-family:var(--hand);font-size:clamp(1.8rem,7vw,2.6rem);color:var(--gold);text-shadow:0 0 22px rgba(245,208,138,.6)}
+.pill{margin-top:26px;display:inline-flex;flex-direction:column;gap:2px;padding:12px 24px;border-radius:999px;font-weight:600;font-size:.95rem;background:rgba(8,6,18,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(245,208,138,.4);color:var(--lily)}
+.pill small{font-weight:400;font-size:.8rem;color:var(--gold)}
+
+/* cake */
+.cakeSec{text-align:center}
+.cake{position:relative;display:block;width:250px;height:250px;margin:10px auto 0;background:none;border:0;cursor:pointer}
+.candles{position:absolute;top:0;left:0;right:0;display:flex;justify-content:center;gap:30px}
+.c{position:relative;width:9px;height:46px;margin-top:34px;border-radius:3px;background:linear-gradient(#fff8fb,#f7b9d2)}
+.fl{position:absolute;left:50%;top:-25px;width:13px;height:22px;margin-left:-6.5px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(ellipse at 50% 72%,#fff3b8,#ffb347 55%,#ff7a2f);box-shadow:0 0 18px 7px rgba(255,170,70,.5);transform-origin:50% 100%;animation:fk .4s ease-in-out infinite alternate;transition:opacity .35s,transform .35s}
+@keyframes fk{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.1,.93) rotate(3deg)}}
+.sm{position:absolute;left:50%;top:-22px;width:8px;height:30px;margin-left:-4px;border-radius:50%;background:rgba(255,255,255,.4);filter:blur(5px);opacity:0}
+.out .fl{opacity:0;animation:none;transform:scale(.2)}
+.out .sm{animation:smoke 2.8s ease-out forwards}
+.c:nth-child(2) .sm{animation-delay:.2s}.c:nth-child(3) .sm{animation-delay:.4s}
+@keyframes smoke{0%{opacity:.7;transform:translateY(0) scaleX(.6)}100%{opacity:0;transform:translateY(-80px) translateX(16px) scaleX(2.4)}}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px;border:1px solid rgba(245,208,138,.5);background:linear-gradient(180deg,rgba(255,248,251,.26),rgba(255,111,165,.22));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 26px rgba(255,111,165,.18)}
+.tier::before{content:"";position:absolute;left:0;right:0;top:-1px;height:14px;background:radial-gradient(circle at 10px 0,#fff8fb 9px,transparent 10px) 0 0/20px 14px repeat-x;opacity:.85;border-radius:14px 14px 0 0}
+.t3{top:86px;width:112px;height:44px}.t2{top:128px;width:162px;height:50px}.t1{top:172px;width:212px;height:56px}
+.t3::after{content:"";position:absolute;left:0;right:0;top:-13px;height:14px;background:radial-gradient(circle at 22% 55%,#e0245e 0 6px,transparent 7px),radial-gradient(circle at 50% 55%,#f0386e 0 7px,transparent 8px),radial-gradient(circle at 78% 55%,#e0245e 0 6px,transparent 7px)}
+.plate{position:absolute;left:50%;top:226px;width:250px;height:14px;transform:translateX(-50%);border-radius:50%;background:linear-gradient(#f5d08a,#b88f45);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.hint{margin-top:6px}
+.toast{max-width:30ch;margin:14px auto 0;font-family:var(--serif);font-style:italic;font-size:1.4rem;line-height:1.35;color:var(--gold);opacity:0;max-height:0;overflow:hidden;transition:opacity 1s .5s,max-height 1s}
+.toast.show{opacity:1;max-height:200px}
+
+/* letter */
+.letter{padding:clamp(24px,6vw,44px)}
+.letter p{margin-top:1em;max-width:60ch}
+.letter .hi{font-family:var(--serif);font-style:italic;font-size:1.9rem;line-height:1.2;margin:0;color:var(--lily)}
+.letter .sig{font-family:var(--hand);font-size:1.5rem;color:var(--gold)}
+.letter b{color:var(--blush);font-weight:600}
+
+/* flip cards */
+.flips{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.flip{perspective:900px;height:215px;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.fi{position:relative;width:100%;height:100%;transition:transform .75s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;justify-content:space-between;border-radius:18px;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.face.back{transform:rotateY(180deg);background:linear-gradient(160deg,rgba(255,111,165,.2),rgba(36,20,62,.85));justify-content:flex-start;gap:8px}
+.face svg{width:34px;height:34px;color:var(--gold)}
+.face h3{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.45rem;line-height:1.15;color:var(--lily)}
+.face .st{font-family:var(--serif);font-weight:600;font-size:1.6rem;color:var(--gold);line-height:1.1}
+.face p{font-size:.86rem;line-height:1.5}
+
+/* dream + quote */
+.dream{padding:clamp(24px,6vw,44px);position:relative;overflow:hidden}
+.dream::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(105deg,transparent 0 14px,rgba(200,210,255,.05) 14px 15px);pointer-events:none}
+.dream p{margin-top:1em;max-width:60ch;font-family:var(--serif);font-size:1.28rem;line-height:1.6}
+.dream em{color:var(--blush)}
+.quote{text-align:center;padding:10px 6px}
+.quote q{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.3;color:var(--lily);quotes:"\201C" "\201D"}
+.quote p{margin-top:16px}
+
+/* moon */
+.obs{text-align:center}
+.arch{width:min(340px,100%);margin:20px auto 0;aspect-ratio:4/5;overflow:hidden;border-radius:200px 200px 18px 18px;border:1px solid rgba(245,208,138,.6);box-shadow:0 0 0 7px rgba(255,255,255,.04),0 0 60px 8px rgba(183,160,255,.3);background:#000}
+.arch img,.arch svg{width:100%;height:100%;object-fit:cover;display:block}
+.obs .note{margin-top:16px;font-size:1.5rem}
+
+/* wishes */
+.wl{list-style:none;position:relative;margin-top:24px;padding-left:62px}
+.wl::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--gold),rgba(255,111,165,.2))}
+.wl li{position:relative;padding:14px 0;font-size:1.02rem}
+.wl svg{position:absolute;left:-62px;top:8px;width:44px;height:44px;padding:10px;border-radius:50%;background:var(--velvet);border:1px solid rgba(245,208,138,.5);color:var(--gold)}
+.fin{text-align:center}
+.bloom{margin-top:22px;padding:17px 34px;border-radius:999px;border:1px solid var(--gold);cursor:pointer;font-weight:600;font-size:1.05rem;color:var(--void);background:linear-gradient(135deg,#ff9cc3,var(--gold));box-shadow:0 0 34px rgba(255,111,165,.5);transition:transform .15s}
+.bloom:active{transform:scale(.95)}
+.fin .closing{font-family:var(--serif);font-style:italic;font-size:1.7rem;line-height:1.3;color:var(--lily);margin-top:10px}
+@media (prefers-reduced-motion:reduce){.hero>*{animation:none}.fl{animation:none}.fi{transition:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <canvas id="garden" aria-hidden="true"></canvas>
-  <div class="ambient" aria-hidden="true"><i class="orb one"></i><i class="orb two"></i></div>
-  <main>
-    <div class="topline">A little midnight magic</div>
-    <header class="hero">
-      <p class="eyebrow">For Manahil · December 17</p>
-      <h1>Happy Birthday,<br><em>Fierce Girl</em></h1>
-      <p class="hero-sub">For my <span class="berry">Strawberry 🍓</span>, under this same sky</p>
-      <div class="date-pill" id="countdown" role="status" aria-live="polite">Counting down to December 17</div>
-      <p class="hero-note">Officially December 17. Emotionally? You get celebrated whenever.</p>
-      <a class="scroll-cue" href="#cake">Enter the garden</a>
-    </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-rose" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c0-2 2.5-2 2.5 0S11 16 9.5 14 9 7 13 7s6 3 5 6-5 6-8 5-6-4-5-8 4-8 8-8"/></g></symbol>
+<symbol id="i-lily" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M12 12C9 9 9 5 12 2c3 3 3 7 0 10zM12 12c4-1 7 0 9 3-3 2-7 2-9-3zM12 12c-4-1-7 0-9 3 3 2 7 2 9-3z"/></g></symbol>
+<symbol id="i-sprig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8M12 15c-4 0-6-3-6-6 4 0 6 2 6 6zM12 11c4 0 6-3 6-6-4 0-6 2-6 6z"/></g></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.2 5.6 6 .4-4.6 3.9 1.5 5.8-5.1-3.1-5.1 3.1 1.5-5.8L3.8 9l6-.4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+<symbol id="i-door" viewBox="0 0 24 24"><path d="M6 21V4h12v17M3 21h18M14.5 12h.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-cherry" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="17" r="4"/><circle cx="17" cy="16" r="3.5"/><path d="M8 13c0-5 3-8 8-10M17 12.5c0-4-1-7-1-9.5"/></g></symbol>
+<symbol id="i-tv" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></g></symbol>
+</defs></svg>
 
-    <section class="section" id="cake" aria-labelledby="cake-title">
-      <div class="section-head">
-        <p class="kicker">Make a little wish</p>
-        <h2 id="cake-title">A cake for <em>the occasion</em></h2>
-        <p class="section-intro">Three candles. One very deserving birthday girl. Tap to blow them out.</p>
-      </div>
-      <div class="cake-stage">
-        <div class="cake-wrap" id="cakeWrap" role="button" tabindex="0" aria-label="Blow out the three birthday candles">
-          <div class="cake">
-            <span class="berry-dot"></span><span class="berry-dot"></span><span class="berry-dot"></span><span class="berry-dot"></span><span class="berry-dot"></span>
-          </div>
-          <div class="plate"></div>
-          <div class="candle-row"><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span></div>
-        </div>
-        <p class="cake-hint" id="cakeHint">Tap the cake · your wish stays between us (and the spycams)</p>
-        <p class="toast" id="toast" aria-live="polite">To the girl who makes every day worth celebrating. Happy birthday, Strawberry. 🍓</p>
-      </div>
-    </section>
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
 
-    <section class="section" aria-labelledby="letter-title">
-      <div class="section-head">
-        <p class="kicker">A note, from tonight</p>
-        <h2 id="letter-title">Under the <em>same moon</em></h2>
-      </div>
-      <article class="letter glass">
-        <p>I looked up at the moon tonight and, predictably, thought of you. It sent me straight back to that <strong>Strawberry Moon</strong> night — one of those little moments that quietly stays with you.</p>
-        <p>You once said you wanted to be wished a happy birthday on random days, too. So consider this your completely unofficial, absolutely sincere reminder: you deserve to be celebrated on ordinary Tuesdays, random late nights, and every day in between. And of course, especially on <strong>December 17th</strong>.</p>
-        <p>Your instincts are honestly unmatched. Those elite spycams catch everything — though I reserve the right to request a tiny recalibration when they turn on me. And when you say you don't have a headache while refusing the painkiller, your eyes have already filed the report. <strong>Cherry Cheeks</strong> are just the adorable supporting evidence. Fierce, stubborn, thoroughly loved. That's you.</p>
-        <p>At exactly <strong>1:20 AM</strong>, somewhere, a birthday alarm is going off. I hope it reminds you that someone is always rooting for you — even on a random day, even when you're pretending you're perfectly fine.</p>
-        <p class="signoff">Happy birthday, Fierce Girl. Always in your corner. 🌙</p>
-      </article>
-    </section>
+<main>
+<header class="hero">
+  <h1>Happy Birthday, Fierce Girl</h1>
+  <p class="sub">for Strawberry 🍓</p>
+  <div class="pill"><span id="cd">December 17th</span><small>1:20 AM alarm: armed</small></div>
+</header>
 
-    <section class="section" aria-labelledby="diagnostic-title">
-      <div class="section-head">
-        <p class="kicker">A highly scientific assessment</p>
-        <h2 id="diagnostic-title">Fierce Girl <em>diagnostic</em></h2>
-        <p class="section-intro">Tap each reading for the full report. Findings are peer-reviewed by absolutely no one.</p>
-      </div>
-      <div class="diagnostics">
-        <article class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Spycam status. Tap to reveal."><div class="flip-inner"><div class="face glass"><span class="mini">System check · 01</span><h3>Spycam Status</h3></div><div class="face back glass"><h3>Online</h3><p>International Edinburgh jurisdiction active. No alley, antique shop, or suspicious flower arrangement escapes notice. 🕵️</p></div></div></article>
-        <article class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Stubbornness level. Tap to reveal."><div class="flip-inner"><div class="face glass"><span class="mini">System check · 02</span><h3>Stubbornness Level</h3></div><div class="face back glass"><h3>100% · No notes</h3><p>Will refuse a painkiller during a headache, betrayed only by those Cherry Cheeks. 🍒</p></div></div></article>
-        <article class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="K-drama standards. Tap to reveal."><div class="flip-inner"><div class="face glass"><span class="mini">System check · 03</span><h3>K-Drama Standards</h3></div><div class="face back glass"><h3>Elite, obviously</h3><p>Requires Queen of Tears devotion tests at 2:30 AM; treats her sparring partner like a co-star by day. 😂</p></div></div></article>
-        <article class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Garden status. Tap to reveal."><div class="flip-inner"><div class="face glass"><span class="mini">System check · 04</span><h3>Garden Status</h3></div><div class="face back glass"><h3>In full bloom</h3><p>White lilies & pink roses. No butterfly nets required. The Love Next Door time capsule is safely tucked away. 🦋</p></div></div></article>
-      </div>
-    </section>
+<section class="cakeSec">
+  <h2>Make a wish, Manahil</h2>
+  <button class="cake" id="cake" aria-pressed="false" aria-label="Blow out the candles">
+    <span class="candles"><i class="c"><b class="fl"></b><u class="sm"></u></i><i class="c"><b class="fl"></b><u class="sm"></u></i><i class="c"><b class="fl"></b><u class="sm"></u></i></span>
+    <span class="tier t3"></span><span class="tier t2"></span><span class="tier t1"></span><span class="plate"></span>
+  </button>
+  <p class="note hint" id="hint">Tap the cake, make a wish.</p>
+  <p class="toast" id="toast" aria-live="polite">To Manahil: sharp eyes, soft heart, stubborn to the last painkiller. Cheers, Strawberry. 🥂</p>
+</section>
 
-    <section class="section" aria-labelledby="dream-title">
-      <div class="section-head">
-        <p class="kicker">A dream with suspiciously accurate casting</p>
-        <h2 id="dream-title">The Edinburgh <em>flower shop</em></h2>
-      </div>
-      <article class="dream glass">
-        <div class="dream-art" aria-hidden="true"><div class="shop-window"></div><span class="floral-still">✿</span><span class="dream-label">Somewhere in Edinburgh</span></div>
-        <div class="dream-copy">
-          <p class="kicker">Rain on cobblestones · fog in the street</p>
-          <h3>A very international<br>flower inspection</h3>
-          <p>In the dream, we ducked into an antique flower shop tucked down a rainy, fog-choked Edinburgh alley. White lilies and pink roses everywhere. The sort of place that smells like rain, old books, and someone else's very good idea.</p>
-          <p>And there you were behind the counter, arms crossed, completely unimpressed. “My spycams have international jurisdiction now,” you informed me, before critiquing the floral arrangements like the shop had personally let you down.</p>
-          <p>I did not argue. I just quietly made a note to improve the roses.</p>
-          <p class="script-note">The shopkeeper was fierce. The flowers were nervous.</p>
-        </div>
-      </article>
-      <div class="garden-quote">
-        <p>“Instead of chasing butterflies, build a beautiful garden of white lilies and pink roses so they wander in on their own.”</p>
-        <small>A garden philosophy · and, honestly, good life advice</small>
-      </div>
-      <p class="fate">Three times crossing paths, and still finding our way back. “What's meant for you will always find its way back to you.”</p>
-    </section>
+<section class="glass letter">
+  <p class="hi">Manahil,</p>
+  <p>I was looking at the moon tonight and you came to mind. It sent me back to something we listened to on that <b>Strawberry Moon</b> night, and I ended up smiling at my phone like an idiot.</p>
+  <p>You once said you wanted someone to wish you a happy birthday on a completely random day. So this is the random-day edition. The official one is <b>December 17th</b>, the 1:20 AM alarm is already set, and both count.</p>
+  <p>I still don't know how your spycams stay this sharp. A changed tone, a skipped word, a new emoji: nothing gets past them. They occasionally need recalibrating, sure, but the instincts are exquisite, and I'm not saying that to be nice.</p>
+  <p class="sig">Happy birthday, Fierce Girl.</p>
+</section>
 
-    <section class="section" aria-labelledby="moon-title">
-      <div class="section-head">
-        <p class="kicker">The moon, exactly as it is tonight</p>
-        <h2 id="moon-title">Look up, <em>same sky</em></h2>
-      </div>
-      <article class="moon-card glass">
-        <div class="moon-frame">
-          <div class="moon-image">
-            <img id="moonPhoto" src="moon.jpg" alt="Tonight's silver crescent moon and a diagonal trail of bright stars" loading="lazy">
-            <svg id="moonFallback" viewBox="0 0 400 400" role="img" aria-label="A silver crescent moon in a starry night sky" hidden>
-              <defs><radialGradient id="sky" cx="70%" cy="35%"><stop stop-color="#292044"/><stop offset="1" stop-color="#030309"/></radialGradient><radialGradient id="silver" cx="32%" cy="28%"><stop stop-color="#fff"/><stop offset=".6" stop-color="#c9d3e2"/><stop offset="1" stop-color="#737e91"/></radialGradient><mask id="crescent"><rect width="400" height="400" fill="black"/><circle cx="185" cy="205" r="115" fill="white"/><circle cx="240" cy="160" r="112" fill="black"/></mask></defs>
-              <rect width="400" height="400" fill="url(#sky)"/>
-              <g fill="#fff8d8"><circle cx="72" cy="93" r="2"/><circle cx="318" cy="82" r="2.5"/><circle cx="290" cy="120" r="1.5"/><circle cx="95" cy="285" r="2"/><circle cx="326" cy="298" r="1.7"/><circle cx="270" cy="248" r="1.4"/><circle cx="54" cy="192" r="1.5"/></g>
-              <path d="M75 310 305 75" stroke="#fff4cf" stroke-opacity=".48" stroke-width="1"/><path d="m105 278 4-9 4 9 9 4-9 4-4 9-4-9-9-4zM271 112l3-7 3 7 7 3-7 3-3 7-3-7-7-3z" fill="#fff8d8"/>
-              <circle cx="185" cy="205" r="115" fill="url(#silver)" mask="url(#crescent)"/>
-            </svg>
-          </div>
-        </div>
-        <div class="moon-copy">
-          <p class="kicker">A little distance, one big sky</p>
-          <h3>For the Strawberry Moon night, and every one after.</h3>
-          <p>This is how the moon looks tonight. No filter, no big speech — just a small piece of the sky I wanted to share with you.</p>
-          <p class="moon-caption">“This is how the moon looks tonight — look up, it's the same sky 🌙✨”</p>
-        </div>
-      </article>
-    </section>
+<section>
+  <h2>Fierce Girl diagnostic</h2>
+  <p class="note">Tap a card to flip it.</p>
+  <div class="flips">
+    <button class="flip" aria-pressed="false"><span class="fi"><span class="face glass"><svg><use href="#i-eye"/></svg><h3>Spycam status</h3><span class="note">tap to flip</span></span><span class="face back glass"><span class="st">Online</span><p>International Edinburgh jurisdiction active 🕵️‍♂️</p></span></span></button>
+    <button class="flip" aria-pressed="false"><span class="fi"><span class="face glass"><svg><use href="#i-cherry"/></svg><h3>Stubbornness level</h3><span class="note">tap to flip</span></span><span class="face back glass"><span class="st">100%</span><p>Will refuse a painkiller during a headache, betrayed only by Cherry Cheeks 🍒</p></span></span></button>
+    <button class="flip" aria-pressed="false"><span class="fi"><span class="face glass"><svg><use href="#i-tv"/></svg><h3>K-drama standards</h3><span class="note">tap to flip</span></span><span class="face back glass"><span class="st">Queen of Tears</span><p>Demands that devotion at 2:30 AM, then treats me like a sparring partner by day 😂</p></span></span></button>
+    <button class="flip" aria-pressed="false"><span class="fi"><span class="face glass"><svg><use href="#i-lily"/></svg><h3>Garden status</h3><span class="note">tap to flip</span></span><span class="face back glass"><span class="st">In full bloom</span><p>White lilies and pink roses. No butterfly nets required 🦋🌷</p></span></span></button>
+  </div>
+</section>
 
-    <section class="section" aria-labelledby="wishes-title">
-      <div class="section-head">
-        <p class="kicker">Six things I'm wishing for you</p>
-        <h2 id="wishes-title">A year that <em>feels like yours</em></h2>
-      </div>
-      <div class="wishes glass">
-        <div class="wish"><span class="wish-icon" aria-hidden="true">✦</span><p>May all the hard work you pour in come back as the results you've earned — and then some.</p></div>
-        <div class="wish"><span class="wish-icon" aria-hidden="true">❀</span><p>Keep that vibrant, mischievous spark. Even the Cherry Cheeks and dramatic “I'm fine” routine are part of the charm. 🍒</p></div>
-        <div class="wish"><span class="wish-icon" aria-hidden="true">☾</span><p>May the days ahead bring you calm, big wins, and the kind of peace you don't have to fight for.</p></div>
-        <div class="wish"><span class="wish-icon" aria-hidden="true">♡</span><p>May the people around you meet your heart with the same care and sincerity you give so freely.</p></div>
-        <div class="wish"><span class="wish-icon" aria-hidden="true">✧</span><p>May the right doors open at the right time — and lead somewhere even better than you imagined.</p></div>
-        <div class="wish"><span class="wish-icon" aria-hidden="true">❋</span><p>And whatever this year brings: never lose your spark. The world is more interesting with you in it, Fierce Girl.</p></div>
-      </div>
-    </section>
+<section class="glass dream">
+  <p class="note">A dream, reported faithfully</p>
+  <h2>The flower shop in Edinburgh</h2>
+  <p>It was raining the way it only rains in Edinburgh, the kind that turns a cobbled alley into a mirror and swallows the streetlamps whole. Halfway down, one window glowed amber: an antique flower shop, brass bell on the door, buckets of <em>white lilies</em> and <em>pink roses</em> spilling onto the stone.</p>
+  <p>I stepped inside. Behind the counter, arms crossed, completely unimpressed, stood you.</p>
+  <p>“My spycams have expanded,” you said. “International jurisdiction.” Then you looked past me and critiqued the window display. The lilies were too tall. The roses, apparently, lacked confidence.</p>
+  <p>I woke up still apologizing to a bucket of flowers.</p>
+</section>
 
-    <section class="closing" aria-labelledby="closing-title">
-      <p class="kicker">The garden is yours</p>
-      <h2 id="closing-title">Go on, <em>make a wish.</em></h2>
-      <p>No chasing butterflies necessary.</p>
-      <button class="bloom-button" id="bloomButton" type="button">Make a Wish &amp; Bloom <span aria-hidden="true">🌷✨</span></button>
-    </section>
-    <footer>For Manahil, my Strawberry. Happy December 17. 🍓</footer>
-  </main>
-  <script>
-    (() => {
-      const canvas = document.getElementById("garden");
-      const ctx = canvas.getContext("2d", { alpha: true });
-      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let width = 0, height = 0, dpr = 1, frame = 0;
-      let stars = [], flowers = [], particles = [], butterflies = [];
-      const palette = ["#ff82ad", "#ffb5ce", "#fff4fb", "#f5d08a"];
-      const rand = (min, max) => min + Math.random() * (max - min);
-      function resize() {
-        dpr = Math.min(devicePixelRatio || 1, 2);
-        width = innerWidth; height = innerHeight;
-        canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-        canvas.style.width = width + "px"; canvas.style.height = height + "px";
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        stars = Array.from({ length: Math.min(150, Math.floor(width * height / 8500)) }, () => ({
-          x: Math.random() * width, y: Math.random() * height, r: rand(.35, 1.45),
-          phase: Math.random() * 6.28, speed: rand(.006, .018)
-        }));
-        butterflies = Array.from({ length: 3 }, (_, i) => ({
-          x: rand(20, width - 20), y: height * rand(.25, .75), phase: i * 2.1,
-          speed: rand(.003, .008), scale: rand(.65, 1.05), resting: 0
-        }));
-        flowers = [
-          { x: 16, y: height - 20, size: rand(48, 65), type: 0, angle: -.15, born: -100 },
-          { x: width - 18, y: height - 20, size: rand(52, 69), type: 1, angle: .12, born: -100 },
-          { x: 0, y: height * .53, size: 37, type: 1, angle: .4, born: -100 },
-          { x: width, y: height * .35, size: 34, type: 0, angle: -.3, born: -100 }
-        ];
-      }
-      function drawRose(x, y, size, age, angle = 0) {
-        const bloom = Math.min(1, Math.max(0, age / 75));
-        ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.scale(bloom, bloom);
-        const layers = 4;
-        for (let layer = layers; layer > 0; layer--) {
-          const count = layer * 5 + 2, radius = size * layer / 7;
-          for (let i = 0; i < count; i++) {
-            const a = i * Math.PI * 2 / count + layer * .41;
-            const px = Math.cos(a) * radius * .42, py = Math.sin(a) * radius * .42;
-            const grad = ctx.createRadialGradient(px, py, 1, px, py, size * .29);
-            grad.addColorStop(0, layer % 2 ? "#ffd9e7" : "#ff9fbe");
-            grad.addColorStop(.55, layer % 2 ? "#ff79a7" : "#e94b83");
-            grad.addColorStop(1, "rgba(151,35,86,.88)");
-            ctx.fillStyle = grad; ctx.beginPath();
-            ctx.ellipse(px, py, size * .25, size * .145, a, 0, Math.PI * 2); ctx.fill();
-          }
-        }
-        ctx.fillStyle = "#f5d08a"; ctx.shadowColor = "#f5d08a"; ctx.shadowBlur = 12;
-        ctx.beginPath(); ctx.arc(0, 0, size * .075, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-      }
-      function drawLily(x, y, size, age, angle = 0) {
-        const bloom = Math.min(1, Math.max(0, age / 85));
-        ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.scale(bloom, bloom);
-        for (let i = 0; i < 6; i++) {
-          const a = i * Math.PI / 3;
-          const grad = ctx.createLinearGradient(0, -size * .1, 0, -size);
-          grad.addColorStop(0, "#fff8fb"); grad.addColorStop(.52, "#fff"); grad.addColorStop(1, "#d8c8e7");
-          ctx.fillStyle = grad; ctx.shadowColor = "rgba(255,248,251,.6)"; ctx.shadowBlur = 12;
-          ctx.beginPath(); ctx.ellipse(Math.cos(a) * size * .23, Math.sin(a) * size * .23, size * .17, size * .48, a, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.shadowBlur = 0; ctx.strokeStyle = "#f5d08a"; ctx.lineWidth = Math.max(1, size * .023);
-        for (let i = 0; i < 5; i++) {
-          const a = i * Math.PI * 2 / 5;
-          ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(Math.cos(a) * size * .18, Math.sin(a) * size * .18, Math.cos(a) * size * .42, Math.sin(a) * size * .42); ctx.stroke();
-          ctx.fillStyle = "#f5d08a"; ctx.beginPath(); ctx.arc(Math.cos(a) * size * .42, Math.sin(a) * size * .42, size * .035, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.restore();
-      }
-      function drawFlower(f, age) {
-        const growth = Math.min(1, Math.max(0, age / 65));
-        const stemH = f.size * 1.7 * growth;
-        const side = f.x < width / 2 ? 1 : -1;
-        ctx.save(); ctx.strokeStyle = "rgba(126,160,119,.62)"; ctx.lineWidth = Math.max(1.2, f.size * .045);
-        ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.bezierCurveTo(f.x + side * f.size * .1, f.y - stemH * .38, f.x - side * f.size * .12, f.y - stemH * .72, f.x + f.angle * f.size, f.y - stemH); ctx.stroke();
-        for (let i = 0; i < 2; i++) {
-          const yy = f.y - stemH * (.34 + i * .24);
-          ctx.save(); ctx.translate(f.x + side * f.size * .03, yy); ctx.rotate((i ? -1 : 1) * side * .56);
-          ctx.fillStyle = "rgba(125,163,116,.42)"; ctx.beginPath(); ctx.ellipse(side * f.size * .25, 0, f.size * .28, f.size * .085, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-        }
-        const fx = f.x + f.angle * f.size, fy = f.y - stemH;
-        ctx.restore();
-        if (f.type) drawLily(fx, fy, f.size * .48, age, f.angle);
-        else drawRose(fx, fy, f.size * .46, age, f.angle);
-      }
-      function burst(x, y, count = 30) {
-        for (let i = 0; i < count; i++) {
-          const a = Math.random() * Math.PI * 2, speed = rand(.7, 4.3);
-          particles.push({ x, y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed - rand(.3, 1.5), life: rand(45, 100), max: 100, size: rand(1, 4), color: palette[(Math.random() * palette.length) | 0], petal: Math.random() > .52, spin: rand(-.12, .12) });
-        }
-      }
-      function drawButterfly(b, t) {
-        b.phase += b.speed;
-        if (!b.resting) {
-          b.x += Math.sin(b.phase) * .35; b.y += Math.cos(b.phase * .7) * .22;
-          if (flowers.length && Math.random() < .0008) {
-            const flower = flowers[(Math.random() * flowers.length) | 0];
-            b.x = flower.x + flower.angle * flower.size;
-            b.y = flower.y - flower.size * 1.5;
-            b.resting = 100;
-          }
-        }
-        else b.resting--;
-        if (b.x < -20) b.x = width + 15;
-        if (b.x > width + 20) b.x = -15;
-        if (b.y < 20) b.y = height * .68;
-        if (b.y > height * .85) b.y = height * .25;
-        const flap = Math.sin(t * .012 + b.phase) * .55;
-        ctx.save(); ctx.translate(b.x, b.y); ctx.scale(b.scale, b.scale);
-        ctx.shadowColor = "#ffb7d0"; ctx.shadowBlur = 12; ctx.fillStyle = "rgba(255,188,216,.83)";
-        ctx.beginPath(); ctx.ellipse(-4, -2, 5, 3 + flap * 2, -.45, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(4, -2, 5, 3 - flap * 2, .45, 0, Math.PI * 2); ctx.fill();
-        ctx.shadowBlur = 0; ctx.strokeStyle = "rgba(255,248,251,.85)"; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(0, -3); ctx.lineTo(0, 4); ctx.stroke(); ctx.restore();
-      }
-      function animate(t) {
-        frame = requestAnimationFrame(animate);
-        ctx.clearRect(0, 0, width, height);
-        for (const s of stars) {
-          const alpha = .24 + (Math.sin(t * s.speed + s.phase) + 1) * .31;
-          ctx.globalAlpha = alpha; ctx.fillStyle = "#fff8fb"; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-        if (!reduceMotion) {
-          if (Math.random() < .0013) {
-            const sx = rand(0, width * .8), sy = rand(0, height * .42);
-            particles.push({ x: sx, y: sy, vx: 4, vy: 2.5, life: 22, max: 22, size: 2, color: "#fff8d8", petal: false, streak: true });
-          }
-          flowers.forEach(f => drawFlower(f, (t / 16) - f.born));
-          butterflies.forEach(b => drawButterfly(b, t));
-        } else flowers.slice(0, 2).forEach(f => drawFlower(f, 80));
-        particles = particles.filter(p => p.life > 0);
-        for (const p of particles) {
-          p.x += p.vx; p.y += p.vy; p.vx *= .985; p.vy += p.streak ? 0 : .025; p.life--;
-          ctx.globalAlpha = Math.min(1, p.life / 25);
-          ctx.fillStyle = p.color; ctx.shadowColor = p.color; ctx.shadowBlur = p.streak ? 8 : 10;
-          if (p.streak) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 4, p.y - p.vy * 4); ctx.strokeStyle = p.color; ctx.stroke(); }
-          else if (p.petal) { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.life * p.spin); ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * .55, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
-          else { ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); }
-        }
-        ctx.globalAlpha = 1; ctx.shadowBlur = 0;
-      }
-      function plant(x, y, big = false) {
-        if (flowers.length > 38) flowers.splice(4, 1);
-        flowers.push({ x, y, size: big ? rand(68, 100) : rand(22, 38), type: Math.random() > .48 ? 1 : 0, angle: rand(-.25, .25), born: performance.now() / 16 });
-        burst(x, y, big ? 110 : 28);
-      }
-      resize();
-      if (!reduceMotion) frame = requestAnimationFrame(animate);
-      else { ctx.clearRect(0, 0, width, height); stars.slice(0, 70).forEach(s => { ctx.fillStyle = "rgba(255,248,251,.5)"; ctx.fillRect(s.x, s.y, s.r, s.r); }); flowers.slice(0,2).forEach(f => drawFlower(f, 80)); }
-      addEventListener("resize", resize, { passive: true });
-      document.addEventListener("pointerdown", event => {
-        if (event.target.closest("button, a, .cake-wrap, .flip")) return;
-        plant(event.clientX, event.clientY);
-      }, { passive: true });
-      const birthday = document.getElementById("countdown");
-      function updateCountdown() {
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const date = new Date(now.getFullYear(), 11, 17);
-        if (date < today) date.setFullYear(date.getFullYear() + 1);
-        const days = Math.round((date - today) / 86400000);
-        birthday.textContent = days === 0 ? "It's December 17 · Happy Birthday, Manahil!" :
-          days === 1 ? "Tomorrow is December 17 · Birthday Eve ✨" : `${days} days until December 17 · the official celebration`;
-      }
-      updateCountdown();
-      const wrap = document.getElementById("cakeWrap"), toast = document.getElementById("toast"), hint = document.getElementById("cakeHint");
-      function toggleCake() {
-        const out = wrap.classList.toggle("out");
-        wrap.setAttribute("aria-label", out ? "Relight the birthday candles" : "Blow out the three birthday candles");
-        toast.classList.toggle("revealed", out);
-        hint.textContent = out ? "The wish is away. (The spycams saw nothing.) Tap to relight." : "Tap the cake · your wish stays between us (and the spycams)";
-        const rect = wrap.getBoundingClientRect();
-        plant(rect.left + rect.width / 2, rect.top + rect.height / 2, out);
-        if (out) {
-          for (let i = 0; i < 3; i++) {
-            const candle = wrap.querySelectorAll(".candle")[i].getBoundingClientRect();
-            const x = candle.left + candle.width / 2, y = candle.top;
-            for (let j = 0; j < 5; j++) particles.push({ x: x + rand(-4,4), y, vx: rand(-.5,.5), vy: rand(-1.3,-.3), life: rand(30,55), max: 55, size: rand(1,2), color: "rgba(221,211,228,.8)", petal: false });
-          }
-        }
-      }
-      wrap.addEventListener("click", toggleCake);
-      wrap.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); toggleCake(); } });
-      document.querySelectorAll(".flip").forEach(card => {
-        const flip = () => { const on = card.classList.toggle("is-flipped"); card.setAttribute("aria-pressed", String(on)); };
-        card.addEventListener("click", flip);
-        card.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); flip(); } });
-      });
-      document.getElementById("bloomButton").addEventListener("click", () => {
-        for (let i = 0; i < 17; i++) {
-          setTimeout(() => {
-            const x = rand(16, width - 16), y = rand(30, height - 30);
-            plant(x, y, true);
-          }, i * 75);
-        }
-        document.getElementById("closing-title").textContent = "Wish granted, Strawberry.";
-      });
-      const moon = document.getElementById("moonPhoto"), fallback = document.getElementById("moonFallback");
-      const showFallback = () => { moon.hidden = true; fallback.removeAttribute("hidden"); };
-      moon.addEventListener("error", showFallback);
-      if (moon.complete && moon.naturalWidth === 0) showFallback();
-      if (!reduceMotion) {
-        for (let i = 0; i < 8; i++) {
-          const petal = document.createElement("span");
-          petal.className = "petal"; petal.textContent = i % 2 ? "✧" : "❀";
-          petal.style.left = rand(3, 97) + "vw"; petal.style.animationDelay = rand(-14, 0) + "s";
-          petal.style.animationDuration = rand(12, 21) + "s"; petal.style.fontSize = rand(10, 17) + "px";
-          document.body.appendChild(petal);
-        }
-      }
-    })();
-  </script>
+<section class="quote">
+  <q>Instead of chasing butterflies, build a beautiful garden of white lilies and pink roses so they wander in on their own.</q>
+  <p>Three crossings so far. What's meant for you will always find its way back to you, and yes, I'm counting.</p>
+</section>
+
+<section class="obs">
+  <h2>Look up, it's the same sky</h2>
+  <div class="arch">
+    <img id="moon" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUExIQEhIUFx0ZFBYcFhISGiMaHB4fISEhFBkkJyQgJh0gISD/2wBDAQUGBggHCA8ICA8gFRIVICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICD/wAARCAMgAoADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD4yooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoopcUAJS4opaAG0UUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABTqbTqACipFjJqTyTjpQBVoqVkxUVABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAVIg+ao6eh+agDTt4gRXodx8H/G1v8Nk8fyaZGNFdBLnzR5ojJwJCnXbn/HFed28oAANejT/ABh8bXHw1T4fy6jGdFRBF/qh5pjByIy/93NVG3UTPNZ4wOaoOMNWjPICKz2OTUjG44pKU0lABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABSjrSUooAlSTFSeccdar0UAPeQmo880GgdaAA0lOptABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAuaM0lFABRRRQAppKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKljUrJHwCH4+YcdaAI1UscKMnBNJXS2WnWDWMdzMtypKkSZA+UYOCvt061i6hbm21K5t2ABSQjA6DmgCpRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRT40V2wzFVweQM89hVmz0+e7mKCNwqjLMFztHYn0oArbG2b+MH3H8qmS1M0a+SGZz16YH61txaOITtcbot29ZVALkdwPQjk+nSthbCBU8yC32oAAhLbi/GNxPv6UrgclFplxJMsYQsT2UZJrX03TYtu/buz8pIIYD1BHUVtw2ETAh9p3/wE4JHf8K0be1VHZkgLA8FUHU56/hQA+z02KOWNlUFFiC4UHC59e3QY5rhvFUcUXii8SIYGVYjOfmKgn9a9Vt4WEYXDEMcnjge9cB8RIli8SQBVUZtUJIGMnc3J96EDONooopgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRSjGeelTpbF0ml3FY4+NzLyT2H1oAr0VpR6VPIJBEvmOvGDlSD6Y7042wtuLvTpEZF53FsEnoSegGaAMunqrMCqpk9c+lbEen2pkKKzPt42sRg1et9MhyVMD7cglgPl+n/ANY0Ac7a2zXVxHEGCKzBS7dF9Sa1H0WJJz5F0LuEYAdV2845BB9OPzrphbySnddyRXD42YWIIoXptxUkdlAkaxwQLDGMnavr60rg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" alt="The moon tonight, bright against a black sky with one star above it">
+    <svg id="moonfb" viewBox="0 0 200 250" style="display:none" aria-label="Crescent moon"><defs><radialGradient id="lit" cx="30%" cy="70%" r="80%"><stop offset="0" stop-color="#e6e6e3"/><stop offset="1" stop-color="#666"/></radialGradient><mask id="cr"><rect width="200" height="250" fill="#000"/><circle cx="96" cy="130" r="70" fill="#fff"/><circle cx="130" cy="106" r="68" fill="#000"/></mask></defs><rect width="200" height="250"/><g mask="url(#cr)"><circle cx="96" cy="130" r="70" fill="url(#lit)"/></g></svg>
+  </div>
+  <p class="note">This is how the moon looks tonight. Look up, it's the same sky 🌙✨</p>
+</section>
+
+<section>
+  <h2>Six wishes for you</h2>
+  <ol class="wl">
+    <li><svg><use href="#i-sprig"/></svg>May every late night and every bit of effort come back to you as the results you've earned.</li>
+    <li><svg><use href="#i-rose"/></svg>May you keep that vibrant, mischievous energy, zero patience and Cherry Cheeks included 🍒</li>
+    <li><svg><use href="#i-moon"/></svg>May this year hand you calm, big wins, and the kind of surprise that makes you smile for no reason.</li>
+    <li><svg><use href="#i-lily"/></svg>May the people around you match the heart you give so freely, and may your laughter stay loud and unfiltered.</li>
+    <li><svg><use href="#i-door"/></svg>May every door you knock on open, and every dream you chase turn out better than you imagined.</li>
+    <li><svg><use href="#i-star"/></svg>And never lose that spark. The world is brighter with a fierce girl like you in it.</li>
+  </ol>
+</section>
+
+<section class="fin">
+  <p class="closing">Happy birthday again, Strawberry.</p>
+  <button class="bloom" id="bloom">Make a Wish &amp; Bloom 🌷✨</button>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bg=$('#bg'),fx=$('#fx'),bx=bg.getContext('2d'),fc=fx.getContext('2d');
+let W=0,H=0,T=0,stars=[],orbs=[],plants=[],tapF=[],parts=[],flies=[],shoot=null,nextShoot=4;
+const R=(a,b)=>a+Math.random()*(b-a),cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>1-Math.pow(1-t,3);
+
+function resize(){
+  const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,2),rb=Math.abs(w-W)>60||!plants.length;
+  W=w;H=h;
+  for(const[c,x]of[[bg,bx],[fx,fc]]){c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';x.setTransform(d,0,0,d,0,0)}
+  if(rb)build();
+}
+function build(){
+  const n=Math.min(170,Math.floor(W*H/8000));
+  stars=Array.from({length:n},()=>({x:Math.random(),y:Math.random(),r:R(.4,1.5),p:R(0,6.28),s:R(.6,2),d:R(.2,1)}));
+  orbs=[[.2,.25,'255,111,165',.16],[.85,.55,'140,100,255',.16],[.4,.9,'245,208,138',.09]].map(([x,y,c,a],i)=>({x,y,c,a,r:Math.max(W,H)*.35,s:.15+i*.05,p:i*2}));
+  const sc=cl(W/420,.8,1.35),base=cl(Math.min(W,H)*.075,26,54);
+  const L=[[.06,.36,.10,'rose',0],[.16,.24,.16,'lily',.6],[.27,.12,.2,'rose',1.2]];
+  plants=[];
+  L.forEach(([x,h,l,t,d],i)=>{plants.push(mk(x,h,l,t,d,sc,base));plants.push(mk(1-x,h,-l,i%2?'rose':'lily',d+.3,sc,base))});
+  if(!RM&&!flies.length)for(let i=0;i<3;i++)flies.push(fly());
+}
+function mk(fxr,hf,lean,type,delay,sc,base){
+  const h=H*hf,dx=lean*h,s=lean>=0?1:-1,pts=[];
+  const c1=[dx*.1-s*h*.14,-h*.35],c2=[dx*1.05+s*h*.1,-h*.72];
+  for(let i=0;i<=40;i++){const t=i/40,u=1-t;pts.push([3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*dx,3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*-h])}
+  return{fxr,pts,type,delay,sc,r:base*(.65+hf*1.3),age:RM?99:0,leaves:[[.22,1],[.42,-1],[.62,1]],rot:R(0,6.28),tip:null};
+}
+function leaf(c,x,y,side,L){
+  c.save();c.translate(x,y);c.rotate(side*1.0);c.beginPath();c.moveTo(0,0);
+  c.bezierCurveTo(L*.4,-L*.25,L*.3,-L*.8,0,-L);c.bezierCurveTo(-L*.3,-L*.8,-L*.4,-L*.25,0,0);
+  c.fillStyle='#2f6a4d';c.fill();c.restore();
+}
+function rose(c,r,p){
+  const N=34,n=Math.ceil(N*p);
+  let g=c.createRadialGradient(0,0,0,0,0,r*1.9);g.addColorStop(0,'rgba(255,111,165,.35)');g.addColorStop(1,'rgba(255,111,165,0)');
+  c.fillStyle=g;c.beginPath();c.arc(0,0,r*1.9,0,6.3);c.fill();
+  for(let k=n-1;k>=0;k--){
+    const f=k/N,a=k*2.39996,d=r*Math.sqrt(f)*.72*p,pr=r*(.22+.42*f)*(.4+.6*p);
+    c.save();c.translate(Math.cos(a)*d,Math.sin(a)*d);c.rotate(a+1.57);
+    c.fillStyle='hsl(340,'+(78+10*f)+'%,'+(36+46*f)+'%)';c.strokeStyle='rgba(110,10,55,.28)';c.lineWidth=.7;
+    c.beginPath();c.ellipse(0,0,pr,pr*.78,0,0,6.3);c.fill();c.stroke();c.restore();
+  }
+}
+function lily(c,r,p){
+  let g=c.createRadialGradient(0,0,0,0,0,r*1.8);g.addColorStop(0,'rgba(245,208,138,.4)');g.addColorStop(1,'rgba(245,208,138,0)');
+  c.fillStyle=g;c.beginPath();c.arc(0,0,r*1.8,0,6.3);c.fill();
+  for(let i=0;i<6;i++){
+    c.save();c.rotate(i*Math.PI/3);
+    const L=r*(.2+.8*p)*(i%2?.92:1),w=r*.36*(.5+.5*p);
+    const lg=c.createLinearGradient(0,0,0,-L);lg.addColorStop(0,'#f5d08a');lg.addColorStop(.28,'#fff8fb');lg.addColorStop(1,'#ffdcea');
+    c.beginPath();c.moveTo(0,0);c.bezierCurveTo(w,-L*.3,w*.9,-L*.8,0,-L);c.bezierCurveTo(-w*.9,-L*.8,-w,-L*.3,0,0);
+    c.fillStyle=lg;c.fill();c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=.8;c.stroke();
+    c.beginPath();c.moveTo(0,-L*.1);c.lineTo(0,-L*.78);c.strokeStyle='rgba(245,208,138,.5)';c.stroke();c.restore();
+  }
+  for(let i=0;i<6;i++){
+    const a=i*Math.PI/3+.52,l=r*.6*p,ex=Math.sin(a)*l,ey=-Math.cos(a)*l;
+    c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(ex*.3,ey*.7,ex,ey);c.strokeStyle='#f5d08a';c.lineWidth=1.3;c.stroke();
+    c.beginPath();c.arc(ex,ey,r*.05+.8,0,6.3);c.fillStyle='#d4962a';c.fill();
+  }
+}
+function flower(c,x,y,type,r,p,rot){c.save();c.translate(x,y);c.rotate(rot);(type==='rose'?rose:lily)(c,r,p);c.restore()}
+function plant(c,p,dt){
+  p.age+=dt;const a=p.age-p.delay;if(a<=0)return;
+  const sp=ease(cl(a/3.6)),bp=ease(cl((a-3)/3.2)),n=Math.floor(sp*40);
+  c.save();c.translate(W*p.fxr,H);if(!RM)c.rotate(Math.sin(T*.6+p.rot)*.008);
+  c.strokeStyle='#3d7d5c';c.lineWidth=3*p.sc;c.lineCap='round';c.beginPath();c.moveTo(0,0);
+  for(let i=1;i<=n;i++)c.lineTo(p.pts[i][0],p.pts[i][1]);c.stroke();
+  for(const[t,s]of p.leaves){const lp=cl((sp-t)/.25);if(lp>0){const q=p.pts[Math.round(t*40)];leaf(c,q[0],q[1],s,34*p.sc*lp)}}
+  if(bp>0){const q=p.pts[40];flower(c,q[0],q[1],p.type,p.r,bp,p.rot);p.tip=[W*p.fxr+q[0],H+q[1],bp]}
+  c.restore();
+}
+
+/* particles */
+function spawn(t,x,y,n){
+  for(let i=0;i<n;i++){const a=R(0,6.28),s=t==='dust'?R(10,60):R(60,260);
+    parts.push({t,x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-(t==='dust'?10:120),l:0,m:R(1.2,3)+(t==='petal'?2.5:0),r:R(0,6.28),vr:R(-4,4),s:R(2,6)})}
+  if(parts.length>500)parts.splice(0,parts.length-500);
+}
+function drawParts(dt){
+  for(let i=parts.length-1;i>=0;i--){
+    const p=parts[i];p.l+=dt;if(p.l>p.m){parts.splice(i,1);continue}
+    p.vy+=(p.t==='petal'?60:p.t==='conf'?260:-5)*dt;p.vx*=.99;p.x+=p.vx*dt+(p.t==='petal'?Math.sin(T*3+p.r)*20*dt:0);p.y+=p.vy*dt;p.r+=p.vr*dt;
+    fc.save();fc.globalAlpha=cl(1-p.l/p.m);fc.translate(p.x,p.y);fc.rotate(p.r);
+    if(p.t==='petal'){fc.fillStyle='#ff8fb8';fc.beginPath();fc.ellipse(0,0,p.s*1.6,p.s,0,0,6.3);fc.fill()}
+    else if(p.t==='conf'){fc.fillStyle='#f5d08a';fc.fillRect(-p.s/2,-p.s,p.s,p.s*2)}
+    else{fc.fillStyle='#f5d08a';fc.shadowColor='#f5d08a';fc.shadowBlur=8;fc.beginPath();fc.arc(0,0,p.s*.35,0,6.3);fc.fill()}
+    fc.restore();
+  }
+}
+
+/* butterflies */
+function fly(x,y){const f={x:x??R(0,W),y:y??R(0,H*.6),a:R(0,6.28),v:R(38,58),ph:R(0,6),rest:0,sc:R(.75,1.15),c:Math.random()<.5?'255,170,215':'190,160,255',on:false,tx:0,ty:0};pick(f);return f}
+function pick(f){
+  const spots=[];for(const p of plants)if(p.tip&&p.tip[2]>.9)spots.push([p.tip[0],p.tip[1]]);
+  for(const t of tapF)if(T-t.t0>1.6)spots.push([t.x,t.py-scrollY]);
+  if(spots.length&&Math.random()<.45){const s=spots[(Math.random()*spots.length)|0];f.tx=s[0];f.ty=s[1]-6;f.on=true}
+  else{f.tx=R(20,W-20);f.ty=R(30,H*.75);f.on=false}
+}
+function stepFly(f,dt){
+  if(f.rest>0){f.rest-=dt;f.ph+=dt*2;return}
+  f.ph+=dt*14;const dx=f.tx-f.x,dy=f.ty-f.y,d=Math.hypot(dx,dy);
+  const want=Math.atan2(dy,dx)+Math.sin(T*1.7+f.ph*.05)*.9;let da=want-f.a;da=Math.atan2(Math.sin(da),Math.cos(da));
+  f.a+=da*Math.min(1,dt*2.5);f.x+=Math.cos(f.a)*f.v*dt;f.y+=Math.sin(f.a)*f.v*dt+Math.sin(T*3+f.ph)*8*dt;
+  if(d<24){if(f.on)f.rest=R(2.5,5);pick(f)}
+}
+function drawFly(f){
+  const fl=f.rest>0?.55+.35*Math.sin(f.ph*1.5):Math.abs(Math.sin(f.ph));
+  fc.save();fc.translate(f.x,f.y);fc.rotate(f.a+1.57);fc.scale(f.sc,f.sc);
+  fc.shadowColor='rgba(255,140,200,.9)';fc.shadowBlur=14;fc.fillStyle='rgba('+f.c+',.85)';
+  for(const s of[1,-1]){fc.save();fc.scale(s*(.25+.75*fl),1);fc.beginPath();fc.moveTo(0,-2);fc.bezierCurveTo(14,-20,26,-8,16,2);fc.bezierCurveTo(24,10,12,18,0,4);fc.closePath();fc.fill();fc.restore()}
+  fc.shadowBlur=0;fc.fillStyle='#fff8fb';fc.beginPath();fc.ellipse(0,1,1.6,8,0,0,6.3);fc.fill();fc.restore();
+}
+
+/* planting */
+function addTap(x,y,big){
+  tapF.push({x,py:y+scrollY,type:Math.random()<.5?'rose':'lily',r:big?R(22,38):R(16,28),t0:T,rot:R(0,6.28),life:18});
+  if(tapF.length>45)tapF.shift();spawn('dust',x,y,16);
+}
+addEventListener('click',e=>addTap(e.clientX,e.clientY));
+
+/* frame */
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;const sy=scrollY;
+  bx.clearRect(0,0,W,H);
+  for(const o of orbs){const x=o.x*W+(RM?0:Math.sin(T*o.s+o.p)*40),y=o.y*H-sy*.08*(1+o.p*.3);
+    const g=bx.createRadialGradient(x,y,0,x,y,o.r);g.addColorStop(0,'rgba('+o.c+','+o.a+')');g.addColorStop(1,'rgba('+o.c+',0)');bx.fillStyle=g;bx.fillRect(x-o.r,y-o.r,o.r*2,o.r*2)}
+  bx.fillStyle='#fff8fb';
+  for(const s of stars){bx.globalAlpha=RM?.7:.45+.45*Math.sin(T*s.s+s.p);bx.beginPath();bx.arc(s.x*W,((s.y*H-sy*.06*s.d)%H+H)%H,s.r,0,6.3);bx.fill()}
+  bx.globalAlpha=1;
+  if(!RM){nextShoot-=dt;if(nextShoot<=0){shoot={x:R(.3,1)*W,y:R(0,.35)*H,l:0};nextShoot=R(5,10)}
+    if(shoot){shoot.l+=dt;shoot.x-=430*dt;shoot.y+=230*dt;const k=Math.hypot(430,230),tx=shoot.x+430/k*120,ty=shoot.y-230/k*120;
+      const g=bx.createLinearGradient(tx,ty,shoot.x,shoot.y);g.addColorStop(0,'rgba(255,248,251,0)');g.addColorStop(1,'rgba(255,248,251,'+cl(1-shoot.l)+')');
+      bx.strokeStyle=g;bx.lineWidth=1.6;bx.beginPath();bx.moveTo(tx,ty);bx.lineTo(shoot.x,shoot.y);bx.stroke();if(shoot.l>1)shoot=null}}
+  for(const p of plants)plant(bx,p,dt);
+  fc.clearRect(0,0,W,H);
+  for(let i=tapF.length-1;i>=0;i--){const f=tapF[i],el=T-f.t0;if(el>f.life){tapF.splice(i,1);continue}
+    fc.save();fc.globalAlpha=cl((f.life-el)/3);fc.translate(f.x,f.py-sy);flower(fc,0,0,f.type,f.r,ease(cl(RM?2:el/1.6)),f.rot);fc.restore()}
+  if(!RM)for(const f of flies){stepFly(f,dt);drawFly(f)}
+  drawParts(dt);
+  requestAnimationFrame(frame);
+}
+addEventListener('resize',resize);resize();requestAnimationFrame(frame);
+
+/* countdown */
+(function(){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());let t=new Date(n.getFullYear(),11,17);if(t<t0)t=new Date(n.getFullYear()+1,11,17);
+const d=Math.round((t-t0)/864e5);$('#cd').textContent=d===0?'Today is December 17th. Happy official birthday.':d===1?'Tomorrow is December 17th':d+' days until December 17th'})();
+
+/* cake */
+const cake=$('#cake');
+cake.addEventListener('click',e=>{
+  e.stopPropagation();
+  const out=cake.classList.toggle('out');cake.setAttribute('aria-pressed',out);
+  $('#toast').classList.toggle('show',out);
+  $('#hint').textContent=out?'Wish made. Tap again to relight.':'Tap the cake, make a wish.';
+  if(out){const r=cake.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.2;
+    spawn('petal',x,y,40);spawn('conf',x,y,50);spawn('dust',x,y,30);
+    if(!RM)for(let i=0;i<3;i++)if(flies.length<9)flies.push(fly(x,y))}
+});
+
+/* flip cards */
+document.querySelectorAll('.flip').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on)}));
+
+/* finale */
+$('#bloom').addEventListener('click',e=>{
+  e.stopPropagation();
+  const n=RM?10:26;
+  for(let i=0;i<n;i++)setTimeout(()=>addTap(R(.05,.95)*W,R(.1,.9)*H,true),RM?0:i*110);
+  for(let i=0;i<12;i++)setTimeout(()=>spawn('dust',R(0,W),R(0,H*.5),14),i*180);
+  if(!RM)for(let i=0;i<5;i++)if(flies.length<10)flies.push(fly(R(0,W),H+20));
+});
+
+/* moon fallback */
+(function(){const i=$('#moon'),s=$('#moonfb'),fb=()=>{i.style.display='none';s.style.display='block'};i.addEventListener('error',fb);if(i.complete&&!i.naturalWidth)fb()})();
+</script>
 </body>
 </html>
